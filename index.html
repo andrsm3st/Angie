@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AngieRED · Feed</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f3f4f6;
+      color: #111827;
+    }
+
+    /* Barra superior simple */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .logo-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #3b82f6, #a855f7);
+    }
+
+    .header-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: #9ca3af;
+    }
+
+    /* Contenedor principal */
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 12px 10px 40px;
+    }
+
+    /* Tarjeta genérica */
+    .card {
+      background: #ffffff;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+
+    /* Crear publicación */
+    .create-post {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .create-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: #9ca3af;
+    }
+
+    .create-input {
+      flex: 1;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      background: #f9fafb;
+      outline: none;
+    }
+
+    .create-input:focus {
+      border-color: #3b82f6;
+      background: #ffffff;
+    }
+
+    .create-button {
+      align-self: flex-end;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      background: #3b82f6;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .create-button:hover {
+      background: #2563eb;
+    }
+
+    /* Post */
+    .post {
+      font-size: 0.9rem;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .post-user {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.8rem;
+    }
+
+    .post-username {
+      font-weight: 600;
+    }
+
+    .post-time {
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    .post-text {
+      margin: 4px 0 8px;
+    }
+
+    .post-image {
+      width: 100%;
+      border-radius: 8px;
+      height: 200px;
+      background: linear-gradient(135deg, #3b82f6, #10b981);
+      margin-bottom: 8px;
+    }
+
+    .post-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .post-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-icon {
+      border: none;
+      background: transparent;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      color: #6b7280;
+      padding: 4px 6px;
+      border-radius: 999px;
+    }
+
+    .btn-icon:hover {
+      background: #f3f4f6;
+    }
+
+    .btn-icon.like.liked {
+      color: #dc2626;
+      font-weight: 600;
+    }
+
+    /* Pie */
+    footer {
+      text-align: center;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      padding-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <div class="logo-icon"></div>
+      <span>AngieRED</span>
+    </div>
+    <div class="header-avatar"></div>
+  </header>
+
+  <main class="container">
+    <!-- Crear publicación -->
+    <section class="card">
+      <div class="create-post">
+        <div class="create-top">
+          <div class="avatar"></div>
+          <input class="create-input" type="text" placeholder="¿Qué quieres compartir hoy?" />
+        </div>
+        <button class="create-button">Publicar</button>
+      </div>
+    </section>
+
+    <!-- Post 1 -->
+    <article class="card post">
+      <div class="post-header">
+        <div class="avatar"></div>
+        <div class="post-user">
+          <span class="post-username">Camila Rodriguez</span>
+          <span class="post-time">Hace 2 h</span>
+        </div>
+      </div>
+      <p class="post-text">
+        Hola Muchachosssssss
+      </p>
+      <div class="post-image"></div>
+      <div class="post-footer">
+        <div class="post-actions">
+          <button class="btn-icon like">
+            ♥ <span class="like-label">Me gusta</span>
+          </button>
+          <button class="btn-icon">
+            💬 <span>Comentar</span>
+          </button>
+        </div>
+        <span class="likes-count">10 Me gusta</span>
+      </div>
+    </article>
+
+    <!-- Post 2 -->
+    <article class="card post">
+      <div class="post-header">
+        <div class="avatar"></div>
+        <div class="post-user">
+          <span class="post-username">Angie</span>
+          <span class="post-time">Hace 5 h</span>
+        </div>
+      </div>
+      <p class="post-text">
+        Pàgina presentada por mi 💋💕.
+      </p>
+      <div class="post-footer">
+        <div class="post-actions">
+          <button class="btn-icon like">
+            ♥ <span class="like-label">Me gusta</span>
+          </button>
+          <button class="btn-icon">
+            💬 <span>Comentar</span>
+          </button>
+        </div>
+        <span class="likes-count">27 Me gusta</span>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    2025
+  </footer>
+
+  <script>
+    // Lógica sencilla para los "Me gusta"
+    document.querySelectorAll(".post").forEach(function (postEl) {
+      const likeBtn = postEl.querySelector(".btn-icon.like");
+      const likeLabel = postEl.querySelector(".like-label");
+      const likesCountEl = postEl.querySelector(".likes-count");
+
+      if (!likeBtn || !likeLabel || !likesCountEl) return;
+
+      let liked = false;
+      const baseLikes = parseInt(likesCountEl.textContent) || 0;
+
+      likeBtn.addEventListener("click", function () {
+        liked = !liked;
+        likeBtn.classList.toggle("liked", liked);
+        likeLabel.textContent = liked ? "Te gusta esto" : "Me gusta";
+
+        const currentLikes = liked ? baseLikes + 1 : baseLikes;
+        likesCountEl.textContent = currentLikes + " Me gusta";
+      });
+    });
+  </script>
+</body>
+</html>
